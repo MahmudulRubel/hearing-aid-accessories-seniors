@@ -171,6 +171,16 @@ img { max-width: 100%; }
 .footer li { margin-bottom: 8px; }
 .footer .fine { max-width: 1180px; margin: 36px auto 0; padding: 20px 24px 0; border-top: 1px solid rgba(255,255,255,.14); font-size: 12.5px; color: #8A97A5; }
 
+/* ---------- brand logo & mobile nav ---------- */
+.brand { display: flex; align-items: center; gap: 13px; }
+.brand-logo { width: 46px; height: 46px; flex: none; border-radius: 12px; }
+.brand-text { display: block; line-height: 1.1; }
+.nav-toggle { display: none; margin-left: auto; background: #fff; border: 1px solid var(--line-strong); border-radius: 10px; width: 44px; height: 44px; min-height: 44px; cursor: pointer; padding: 0; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.nav-toggle span { display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .2s ease, opacity .2s ease; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
@@ -189,8 +199,15 @@ img { max-width: 100%; }
   .cards, .related .cards { grid-template-columns: 1fr; }
   .index { columns: 1; }
   .footer .wrap { grid-template-columns: 1fr; }
-  .nav { display: none; }
-  .feature { padding: 30px 22px; }
-  .feature h3 { font-size: 25px; }
-  .section { padding: 44px 0 8px; }
+  .topbar-inner { position: relative; gap: 12px; min-height: 64px; }
+  .brand { font-size: 19px; }
+  .brand-logo { width: 38px; height: 38px; border-radius: 10px; }
+  .nav-toggle { display: flex; }
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; margin-left: 0; background: #fff; flex-direction: column; gap: 0; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); z-index: 50; padding: 6px 0; }
+  .nav.open { display: flex; }
+  .nav a { padding: 14px 24px; font-size: 15px; border-bottom: none; }
+  .nav a:hover { border-bottom-color: transparent; background: var(--paper); }
+  .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .index li { flex-wrap: wrap; }
+  .section-head .lede { margin-left: 0; }
 }
