@@ -19,8 +19,9 @@
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner">
-<a class="brand" href="/"><small>Independent care guides</small>Hearing Aid <em>Care for Seniors</em></a>
-<nav class="nav"><a href="/">Home</a><a href="/#browse">Browse</a><a href="/methodology/">How we choose</a><a href="/about/">About</a></nav>
+<a class="brand" href="/"><img class="brand-logo" src="/logo.svg" width="46" height="46" alt="Hearing Aid Care for Seniors logo"><span class="brand-text"><small>Independent care guides</small>Hearing Aid <em>Care for Seniors</em></span></a>
+<button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+<nav class="nav" id="site-nav"><a href="/">Home</a><a href="/#browse">Browse</a><a href="/methodology/">How we choose</a><a href="/about/">About</a></nav>
 </div></header>
 <div class="wrap page-head"><div class="crumbs"><a href="/">Home</a> &nbsp;/&nbsp; Browse</div>
 <div class="kicker">Browse<span class="dot">&middot;</span>How-To &amp; Care</div>
@@ -34,5 +35,16 @@
 </div>
 <div class="fine">&copy; 2026 Hearing Aid Care for Seniors. Independent guide &mdash; not affiliated with any hearing-aid manufacturer.</div></footer>
 <script src="/search.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var btn=document.querySelector('.nav-toggle'), nav=document.getElementById('site-nav');
+  if(!btn||!nav) return;
+  function set(open){ nav.classList.toggle('open',open); btn.setAttribute('aria-expanded',open?'true':'false'); btn.setAttribute('aria-label',open?'Close menu':'Open menu'); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); set(!nav.classList.contains('open')); });
+  nav.addEventListener('click',function(e){ if(e.target.tagName==='A') set(false); });
+  document.addEventListener('click',function(e){ if(nav.classList.contains('open') && !nav.contains(e.target)) set(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+});
+</script>
 </body>
 </html>
