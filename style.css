@@ -75,8 +75,8 @@ img { max-width: 100%; }
 .feature .read:hover { background: var(--accent); border-color: var(--accent); }
 
 /* ---------- cards ---------- */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.card { border: 1px solid var(--line); border-radius: 16px; padding: 26px 26px 22px; background: #fff; display: flex; flex-direction: column; transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.card { border: 1px solid var(--line); border-radius: 16px; padding: 26px 26px 22px; background: #fff; display: flex; flex-direction: column; min-width: 0; transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
 .card:hover { box-shadow: var(--shadow); transform: translateY(-2px); border-color: var(--line-strong); }
 .card::before { content: ""; display: block; width: 34px; height: 3px; background: var(--accent); margin-bottom: 16px; border-radius: 2px; }
 .cat-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
@@ -142,7 +142,7 @@ img { max-width: 100%; }
 .toc a:hover { color: var(--accent); }
 .related { border-top: 2px solid var(--ink); margin-top: 52px; padding-top: 26px; }
 .related h2 { font-family: var(--serif); font-size: 26px; font-weight: 600; margin-bottom: 20px; }
-.related .cards { grid-template-columns: repeat(2, 1fr); }
+.related .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* ---------- category / static pages ---------- */
 .page-head { padding: 60px 0 10px; }
@@ -183,7 +183,7 @@ img { max-width: 100%; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feature { padding: 36px 30px; }
   .feature h3 { font-size: 28px; }
   .hero h1 { font-size: 42px; }
@@ -196,7 +196,7 @@ img { max-width: 100%; }
   .page-head h1 { font-size: 34px; }
   .article .deck, .page .lead { font-size: 18px; }
   .prose { font-size: 17px; }
-  .cards, .related .cards { grid-template-columns: 1fr; }
+  .cards, .related .cards { grid-template-columns: minmax(0, 1fr); }
   .index { columns: 1; }
   .footer .wrap { grid-template-columns: 1fr; }
   .topbar-inner { position: relative; gap: 12px; min-height: 64px; }
@@ -210,4 +210,42 @@ img { max-width: 100%; }
   .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .index li { flex-wrap: wrap; }
   .section-head .lede { margin-left: 0; }
+}
+
+/* ---------- mobile overflow root fixes (Dec 11: list titles ran off-screen) ---------- */
+html, body { overflow-x: clip; }
+body { overflow-x: hidden; }
+.index li, .postlist li { flex-wrap: wrap; }
+.index a, .postlist a { min-width: 0; flex: 1 1 200px; overflow-wrap: break-word; }
+.index .meta, .postlist .meta { flex: none; }
+.prose a { overflow-wrap: break-word; }
+.prose code { overflow-wrap: break-word; }
+.brand { min-width: 0; }
+.brand-text { min-width: 0; overflow-wrap: break-word; }
+.searchbox button { flex: none; }
+.toc a { overflow-wrap: break-word; }
+.crumbs { overflow-wrap: break-word; }
+
+/* ---------- images ---------- */
+.hero-img { margin: 6px 0 28px; }
+.hero-img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; }
+.body-img { margin: 30px 0; }
+.body-img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; }
+figure figcaption { font-size: 12.5px; line-height: 1.55; color: var(--muted); margin-top: 9px; }
+figure figcaption a { color: var(--muted); text-decoration: underline; }
+.card-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 16px; background: var(--paper); }
+.feature-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; margin-bottom: 20px; background: #22303F; }
+
+/* ---------- footer legal links ---------- */
+.legal { max-width: 1180px; margin: 26px auto 0; padding: 18px 24px 0; border-top: 1px solid rgba(255,255,255,.14); font-size: 13px; color: #B9C4CF; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.legal a { color: #F6D9BE; }
+.legal a:hover { color: #fff; }
+.legal span { color: #8A97A5; }
+
+/* ---------- credits table ---------- */
+.credits-table { width: 100%; border-collapse: collapse; margin: 18px 0 24px; font-size: 14px; line-height: 1.5; }
+.credits-table th, .credits-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.credits-table th { background: var(--paper); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border-bottom: 2px solid var(--ink); }
+@media (max-width: 720px) {
+  .credits-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
