@@ -129,3 +129,20 @@ Practical, honest guides to hearing-aid cleaning kits, batteries, wax guards, dr
 - [Rayovac vs Power One Hearing Aid Batteries (2026)](https://hearingaidseniors.online/posts/rayovac-vs-power-one-hearing-aid-batteries/): Rayovac vs Power One hearing aid batteries compared on voltage stability, streaming runtime, pack sizes and cost per cell — the premium vs value choice.
 - [Rechargeable vs Battery Hearing Aids: Care Compared (2026)](https://hearingaidseniors.online/posts/rechargeable-hearing-aids-vs-battery-hearing-aids-care/): Rechargeable vs battery hearing aids compared on care: nightly charging vs battery changes, drying, arthritis handling, travel and long-term running costs.
 - [Wax Guards vs Cleaning Wipes for Hearing Aids (2026)](https://hearingaidseniors.online/posts/wax-guards-vs-cleaning-wipes-hearing-aids/): Wax guards vs cleaning wipes explained: guards protect the receiver, wipes clean the shell — why you need both, with a combined routine and cost, for seniors.
+
+## Site pages
+- https://hearingaidseniors.online/categories/comparisons/
+- https://hearingaidseniors.online/categories/cleaning-care/
+- https://hearingaidseniors.online/categories/wax-guards-domes/
+- https://hearingaidseniors.online/categories/dryers-storage/
+- https://hearingaidseniors.online/categories/batteries/
+- https://hearingaidseniors.online/categories/buying-guides/
+- https://hearingaidseniors.online/categories/retention-comfort/
+- https://hearingaidseniors.online/categories/how-to-care/
+- https://hearingaidseniors.online/about/
+- https://hearingaidseniors.online/methodology/
+- https://hearingaidseniors.online/privacy/
+- https://hearingaidseniors.online/terms/
+- https://hearingaidseniors.online/disclaimer/
+- https://hearingaidseniors.online/contact/
+- https://hearingaidseniors.online/credits/
